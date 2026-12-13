@@ -1,5 +1,5 @@
 import{createHash}from'node:crypto';
-export const REPO='pepinieraradulesti-svg/pepinieraradulesti-svg.github.io',OWNER_ID=349786780,ORIGIN='https://pepinieraradulesti-svg.github.io',WORKFLOW='pepiniera-studio.yml';
+export const REPO='pepinieraradulesti-svg/pepinieraradulesti-svg.github.io',OWNER_ID=349786780,ORIGIN='https://pepinieraradulesti.ro',WORKFLOW='pepiniera-studio.yml';
 export const SCHEMA_POST='pepiniera.studio.post.v1',SCHEMA_JOB='pepiniera.studio.job.v1',SCHEMA_FILE='pepiniera.studio.file.v1';
 export const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const digest=b=>createHash('sha256').update(b).digest('hex');
