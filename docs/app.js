@@ -11,8 +11,8 @@ let ticking = false;
 function onScroll() {
   ticking = false;
   header.classList.toggle('is-scrolled', scrollY > 24);
-  // On the home page the quick-contact bar would cover the hero's own buttons, so it appears after the first screen.
-  if (homeHero) document.body.classList.toggle('at-top', scrollY < innerHeight * 0.6);
+  // Keep the introduction clear on every page, including long cultivar descriptions.
+  document.body.classList.toggle('at-top', scrollY < innerHeight * 0.6);
   if (hero && !reducedMotion && scrollY < hero.offsetHeight * 1.2) hero.style.setProperty('--p', Math.min(1, Math.max(0, scrollY / (hero.offsetHeight || 1))).toFixed(3));
 }
 const requestScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } };
@@ -111,7 +111,7 @@ function protectPageControls() {
     entries.forEach(entry => entry.isIntersecting ? intersecting.add(entry.target) : intersecting.delete(entry.target));
     contactBar.classList.toggle('is-obstructing', intersecting.size > 0);
   }, {rootMargin:`-${Math.max(0, innerHeight - 100)}px 0px 0px 0px`,threshold:0});
-  $$('main a,main button,main input,main select,main summary,main video,.site-footer a').forEach(el=>contactObserver.observe(el));
+  $$('main :is(a,button,input,select,summary,video,h1,h2,h3,h4,p,dt,dd,label,figcaption),.journey-index li,.site-footer a').forEach(el=>contactObserver.observe(el));
 }
 protectPageControls();
 addEventListener('resize', protectPageControls);

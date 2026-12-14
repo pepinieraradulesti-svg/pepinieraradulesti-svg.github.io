@@ -532,7 +532,14 @@ body.nav-open{overflow:hidden}
 .anchor-alias{display:block;scroll-margin-top:calc(var(--header) + 16px)}
 @media(min-width:700px){.species-hero-grid{grid-template-columns:1fr 1fr;gap:40px}.species-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.species-guide-grid>.note-card:last-child{grid-column:1/-1}.species-varieties{grid-template-columns:1fr 1.4fr}.species-next{grid-template-columns:1.3fr 1fr;gap:64px}}
 @media(min-width:1100px){.species-guide-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.species-guide-grid>.note-card:last-child{grid-column:auto}}
-@media(max-width:699px){.species-guide-grid .note-card{padding:24px}.species-filters button{font-size:.82rem;min-height:42px}.species-hero{padding-bottom:36px}.species-hero-grid{gap:24px}}
+@media(max-width:699px){
+  .species-guide-grid .note-card{padding:22px;display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:14px}
+  .species-guide-grid .note-index{position:static;align-self:start}
+  .species-guide-grid .note-card p{grid-column:1/-1}
+  .species-filters button{font-size:.82rem;min-height:42px}
+  .species-hero{padding-bottom:36px}
+  .species-hero-grid{gap:24px}
+}
 @media(min-width:1080px){.mega-groups{grid-template-columns:repeat(2,minmax(0,1fr))!important}.sub .mega-feature{min-height:250px}.sub-group>a{min-height:92px}}
 @media(max-width:1079px){.sub--mega .mega-groups{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sub--mega .sub-group a{height:100%;padding:12px 8px}.sub--mega .mega-thumb{display:none}.sub--mega .mega-label{font-size:.9rem}.sub--mega .mega-label small{font-size:.74rem}}
 /* Full photographs: the frame never hides a printed label or trims the fruit. */
@@ -836,6 +843,8 @@ body.dialog-open{overflow:hidden}
 .video-filters button[aria-pressed=true]{background:var(--forest);color:var(--ivory);border-color:var(--forest)}
 @media(max-width:699px){.video-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;gap:8px}.video-filters button{white-space:normal;font-size:.82rem;line-height:1.3;padding:10px 12px;min-height:48px}}
 .video-category{padding-top:48px;scroll-margin-top:150px}
+.video-card--pro{scroll-margin-top:92px}
+@media(max-width:699px){.video-card--pro{scroll-margin-top:150px}}
 .video-category-heading{margin-bottom:26px}
 .video-category-heading h2{font-size:clamp(1.8rem,2.4vw,2.8rem);margin-top:9px}
 .video-grid--pro{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px;justify-content:start}
@@ -1093,3 +1102,52 @@ main,.site-footer{overflow-x:clip}
 
 /* Încadrare pentru a șasea rubrică în antetul desktop compact. */
 @media(min-width:1080px) and (max-width:1279px){.header-inner{gap:12px}.nav-link{padding-inline:8px;font-size:.88rem}.header-call{padding-inline:14px}}
+
+.species-variety-head{margin-bottom:20px}
+.species-variety-head .section-head{margin-bottom:20px}
+
+@media(max-width:1079px){
+  .varieties-strip .variety-pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .varieties-strip .variety-pills svg{margin-left:auto}
+}
+@media(min-width:700px) and (max-width:899px){
+  .varieties-strip .variety-pills{max-width:580px}
+}
+@media(max-width:699px){
+  .varieties-strip .variety-pills a{height:100%;padding:6px;gap:7px}
+  .varieties-strip .pill-thumb{width:36px;height:36px}
+  .varieties-strip .variety-pills a>span:nth-child(2){font-size:.94rem;overflow-wrap:anywhere;min-width:0}
+  .varieties-strip .variety-pills small{letter-spacing:.08em}
+  .variety-grid--light>.variety-card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc((100% - 16px)/2)}
+}
+@media(min-width:360px) and (max-width:379px){
+  .varieties-strip .variety-pills a{gap:5px;padding-inline:5px}
+  .varieties-strip .pill-thumb{width:30px;height:30px}
+  .varieties-strip .variety-pills a>span:nth-child(2){font-size:.875rem}
+}
+@media(max-width:429px){
+  .varieties-strip .variety-pills svg{display:none}
+}
+@media(max-width:359px){
+  .varieties-strip .variety-pills{grid-template-columns:1fr}
+  .varieties-strip .variety-pills svg{display:block}
+}
+@media(max-width:759px){
+  .video-grid--pro>.video-card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc((100% - 16px)/2)}
+}
+@media(max-width:379px){
+  .video-grid--pro>.video-card:last-child:nth-child(odd){width:calc((100% - 12px)/2)}
+}
+
+/* Jurnalul se poate completa direct din telefon. */
+.pep-posts .pep-topics:has(>a:only-child){display:none}
+.pep-posts .pep-topics+section{margin-top:28px}
+.pep-posts section[id]>.pep-grid .pep-post-card .eyebrow{display:none}
+.pep-posts .pep-post-card>div{min-width:0;overflow-wrap:anywhere}
+@media(min-width:700px){
+  .pep-posts .pep-grid>.pep-post-card:only-child:has(>img){
+    display:grid;grid-template-columns:minmax(240px, min(38%,380px)) minmax(0,1fr);align-items:center
+  }
+  .pep-posts .pep-grid>.pep-post-card:only-child>img{height:auto;max-height:360px;object-fit:contain}
+  .pep-posts .pep-grid>.pep-post-card:only-child>img+div{padding:clamp(22px,3vw,44px);max-width:72ch}
+}
